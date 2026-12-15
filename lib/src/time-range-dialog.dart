@@ -706,6 +706,7 @@ class TimeRangePickerState extends State<TimeRangePicker>
     Color backgroundColor = widget.headerBackgroundColor ?? themeData.colorScheme.primary;
 
     final onPrimary = themeData.colorScheme.onPrimary;
+    final inactiveOnPrimary = onPrimary.withOpacity(0.7);
 
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -727,7 +728,8 @@ class TimeRangePickerState extends State<TimeRangePicker>
                     ? widget.activeTimeTextStyle ??
                         TextStyle(color: onPrimary, fontSize: 28, fontWeight: FontWeight.bold)
                     : widget.timeTextStyle ??
-                        TextStyle(color: onPrimary, fontSize: 28, fontWeight: FontWeight.bold),
+                        TextStyle(
+                            color: inactiveOnPrimary, fontSize: 28, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -740,7 +742,8 @@ class TimeRangePickerState extends State<TimeRangePicker>
                   ? widget.activeTimeTextStyle ??
                       TextStyle(color: onPrimary, fontSize: 28, fontWeight: FontWeight.bold)
                   : widget.timeTextStyle ??
-                      TextStyle(color: onPrimary, fontSize: 28, fontWeight: FontWeight.bold),
+                      TextStyle(
+                          color: inactiveOnPrimary, fontSize: 28, fontWeight: FontWeight.bold),
             ),
           ])
         ],
